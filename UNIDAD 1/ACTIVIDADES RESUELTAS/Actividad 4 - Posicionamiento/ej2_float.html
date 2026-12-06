@@ -1,0 +1,43 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación de caracteres (tildes, ñ) -->
+    <title>Ejercicio 2 - Float</title>                              <!-- Título de la pestaña -->
+    <style>                                             /* Aquí empieza el CSS (método FLOAT) */
+
+        /* ---------- BLOQUE 1: BASE ---------- */
+        body {
+            margin: 20px;                               /* Margen alrededor de la página (el defecto es 8px) */
+        }
+
+        /* ---------- BLOQUE 2: MARCO ---------- */
+        .marco {
+            box-sizing: border-box;                     /* El padding y el borde cuentan DENTRO de los 650px */
+            width: 650px;                               /* Ancho total del marco */
+            height: 238px;                              /* Alto total del marco */
+            padding: 29px 30px;                         /* Aire interior: 29px arriba/abajo, 30px a los lados */
+            border: 1px dotted #8b0000;                 /* Borde punteado rojo oscuro */
+        }
+
+        /* ---------- BLOQUE 3: CAJAS (float) ---------- */
+        .caja {
+            box-sizing: border-box;                     /* El borde cuenta dentro del tamaño */
+            float: left;                                /* Una al lado de la otra */
+            width: 294px;                               /* Mitad del ancho interior (588 / 2) */
+            height: 178px;                              /* Alto de cada caja */
+            border: 1px solid;                          /* Borde fino (el color va en cada caja) */
+        }
+        .caja1 { background-color: #f0e68c; border-color: #2f4f4f; } /* Amarilla con borde gris verdoso */
+        .caja2 { background-color: #e0ffff; border-color: #cd5c5c; } /* Celeste con borde rojizo */
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- ---------- BLOQUE HTML: estructura de divs ---------- -->
+<body>
+    <div class="marco">                                 <!-- Marco exterior con borde punteado -->
+        <div class="caja caja1"></div>                  <!-- Caja izquierda (amarilla) -->
+        <div class="caja caja2"></div>                  <!-- Caja derecha (celeste) -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* =====================================================================
+   BLOQUE 1: BASE Y VARIABLES
+   ===================================================================== */
+:root {
+    --fondo: #2b2d42;                    /* Fondo oscuro */
+    --panel: #3a3d5c;                    /* Tarjeta */
+    --nivel: #ef476f;                    /* Color del nivel de volumen */
+    --acento: #ffd166;                   /* Amarillo de botones */
+    --texto: #ffffff;                    /* Texto claro */
+}
+
+* { box-sizing: border-box; }            /* El padding cuenta dentro del tamaño */
+
+body {
+    margin: 0;                           /* Sin margen */
+    background-color: var(--fondo);      /* Fondo */
+    color: var(--texto);                 /* Color del texto */
+    font-family: Arial, sans-serif;      /* Tipo de letra */
+}
+
+/* =====================================================================
+   BLOQUE 2: ESCENA Y PANEL
+   ===================================================================== */
+.escena {
+    display: flex;                       /* Flex para centrar */
+    flex-direction: column;              /* Apilado */
+    align-items: center;                 /* Centrado horizontal */
+    justify-content: center;             /* Centrado vertical */
+    gap: 16px;                           /* Hueco entre elementos */
+    min-height: 100vh;                   /* Toda la altura de la ventana */
+    padding: 24px;                       /* Aire */
+    text-align: center;                  /* Texto centrado */
+}
+
+.nota { max-width: 48ch; opacity: .85; } /* Nota de ancho legible */
+
+.panel {
+    display: flex;                       /* Barra y mando, EN FILA */
+    gap: 32px;                           /* Hueco entre barra y mando */
+    align-items: center;                 /* Centrados en vertical */
+    padding: 32px;                       /* Aire interior */
+    background-color: var(--panel);      /* Fondo de tarjeta */
+    border-radius: 20px;                 /* Esquinas redondas */
+}
+
+/* =====================================================================
+   BLOQUE 3: MEDIDOR VERTICAL
+   ===================================================================== */
+.medidor {
+    display: flex;                       /* Flex para pegar el nivel al fondo */
+    align-items: flex-end;               /* El nivel crece desde ABAJO */
+    width: 56px;                         /* Ancho de la barra */
+    height: 220px;                       /* Alto de la barra */
+    overflow: hidden;                    /* El nivel no se sale de las esquinas */
+    background-color: #1f2037;           /* Hueco vacío */
+    border-radius: 28px;                 /* Esquinas redondas */
+}
+
+.nivel {
+    width: 100%;                         /* Ocupa todo el ancho */
+    height: 50%;                         /* Altura inicial (la cambia el JS) */
+    background-color: var(--nivel);      /* Color del nivel */
+    transition: height .25s ease;        /* Sube y baja suavemente */
+}
+
+/* =====================================================================
+   BLOQUE 4: MANDO (número, deslizador, botones)
+   ===================================================================== */
+.mando {
+    display: flex;                       /* Apilado vertical */
+    flex-direction: column;              /* De arriba a abajo */
+    gap: 14px;                           /* Hueco entre controles */
+    min-width: 260px;                    /* Ancho mínimo */
+}
+
+.numero {
+    font-size: 56px;                     /* Número grande */
+    font-weight: bold;                   /* Negrita */
+}
+
+.deslizador {
+    width: 100%;                         /* Ocupa todo el ancho del mando */
+    height: 32px;                        /* Alto cómodo para arrastrar */
+    accent-color: var(--nivel);          /* Color del control */
+    cursor: pointer;                     /* Manita */
+}
+
+.botones { display: flex; gap: 12px; justify-content: center; } /* Botones en fila y centrados */
+
+button {
+    min-height: 44px;                    /* Tamaño táctil mínimo */
+    padding: 10px 18px;                  /* Aire interior */
+    border: none;                        /* Sin borde */
+    border-radius: 999px;                /* Píldora */
+    background-color: var(--acento);     /* Amarillo */
+    color: #1b1b1b;                      /* Texto oscuro */
+    font-weight: bold;                   /* Negrita */
+    cursor: pointer;                     /* Manita */
+    transition: transform .15s ease;     /* Pulsación suave */
+}
+button:hover { transform: translateY(-2px); }  /* Ratón encima: sube un poco */
+button:active { transform: scale(.92); }       /* Al pulsar: se hunde */
+button:focus-visible, .deslizador:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; } /* Foco de teclado visible */
+
+/* =====================================================================
+   BLOQUE 5: ESTADOS CON ANIMACIÓN (los activa el JS)
+   ===================================================================== */
+.panel.suena .medidor { animation: vibrar .15s linear 6; }  /* Al sonar: la barra vibra 6 veces */
+.panel.muteado .nivel { background-color: #8d99ae; }        /* Silenciado: el nivel se pone gris */
+.panel.muteado .numero { opacity: .4; text-decoration: line-through; } /* Número tachado */
+.panel.agitar { animation: agitar .4s ease; }               /* Sacudida del panel al silenciar */
+
+@keyframes vibrar {                      /* Vibración de la barra */
+    0%, 100% { transform: translateX(0); }   /* Posición normal */
+    50%      { transform: translateX(4px); } /* 4px a la derecha */
+}
+
+@keyframes agitar {                      /* Sacudida del panel */
+    0%, 100% { transform: rotate(0); }       /* Recto */
+    25%      { transform: rotate(-2deg); }   /* Inclinado a la izquierda */
+    75%      { transform: rotate(2deg); }    /* Inclinado a la derecha */
+}
+
+/* =====================================================================
+   BLOQUE 6: MÓVIL Y ACCESIBILIDAD
+   ===================================================================== */
+@media (max-width: 520px) {              /* En pantallas estrechas */
+    .panel { flex-direction: column; }   /* Barra encima del mando */
+    .mando { min-width: 0; width: 100%; } /* El mando se adapta al ancho disponible */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; } /* Sin movimiento si el usuario lo pide */
+}

@@ -1,0 +1,122 @@
+/* =====================================================================
+   BLOQUE 1: BASE Y VARIABLES
+   ===================================================================== */
+:root {                                  /* Variables CSS: se cambian aquí y afectan a todo */
+    --fondo: #14213d;                    /* Azul noche de la página */
+    --boton: #fca311;                    /* Naranja del botón */
+    --relleno: #2a9d8f;                  /* Verde azulado del progreso */
+    --hecho: #2e7d32;                    /* Verde del estado terminado */
+    --texto: #ffffff;                    /* Texto claro */
+}
+
+* { box-sizing: border-box; }            /* El padding cuenta dentro del tamaño */
+
+body {
+    margin: 0;                           /* Sin margen del navegador */
+    background-color: var(--fondo);      /* Fondo de la página */
+    color: var(--texto);                 /* Color del texto */
+    font-family: Arial, sans-serif;      /* Tipo de letra */
+}
+
+/* =====================================================================
+   BLOQUE 2: ESCENA (centra todo en pantalla)
+   ===================================================================== */
+.escena {
+    display: flex;                       /* Flexbox para centrar */
+    flex-direction: column;              /* Elementos apilados */
+    justify-content: center;             /* Centrado vertical */
+    align-items: center;                 /* Centrado horizontal */
+    gap: 24px;                           /* Hueco entre título, botón y nota */
+    min-height: 100vh;                   /* Ocupa toda la altura de la ventana */
+    padding: 24px;                       /* Aire en pantallas pequeñas */
+    text-align: center;                  /* Texto centrado */
+}
+
+.nota { max-width: 40ch; opacity: .8; }  /* Nota: ancho máximo legible y algo apagada */
+
+/* =====================================================================
+   BLOQUE 3: EL BOTÓN
+   ===================================================================== */
+.descarga {
+    position: relative;                  /* Referencia para colocar el relleno dentro */
+    overflow: hidden;                    /* El relleno no se sale de las esquinas redondas */
+    display: flex;                       /* Icono y texto en fila */
+    align-items: center;                 /* Alineados en vertical */
+    gap: 12px;                           /* Hueco entre icono y texto */
+    min-width: 220px;                    /* Ancho mínimo (no cambia de tamaño al cambiar el texto) */
+    min-height: 56px;                    /* Alto cómodo para pulsar (>44px) */
+    padding: 12px 28px;                  /* Aire interior */
+    border: none;                        /* Sin borde */
+    border-radius: 999px;                /* Forma de píldora */
+    background-color: var(--boton);      /* Naranja */
+    color: #1b1b1b;                      /* Texto oscuro (buen contraste sobre naranja) */
+    font-size: 18px;                     /* Tamaño del texto */
+    font-weight: bold;                   /* Negrita */
+    cursor: pointer;                     /* Manita */
+    transition: transform .2s ease, background-color .3s ease; /* Cambios suaves */
+}
+
+.descarga:hover { transform: scale(1.05); }   /* Ratón encima: crece un poco */
+.descarga:active { transform: scale(.95); }   /* Al pulsar: se hunde */
+.descarga:focus-visible {                     /* Llegar con el teclado */
+    outline: 3px solid #ffffff;               /* Contorno blanco visible */
+    outline-offset: 4px;                      /* Separado del botón */
+}
+
+/* =====================================================================
+   BLOQUE 4: RELLENO, ICONO Y TEXTO (capas internas)
+   ===================================================================== */
+.descarga-relleno {
+    position: absolute;                  /* Se coloca sobre el botón */
+    top: 0; left: 0;                     /* Pegado arriba a la izquierda */
+    width: 0;                            /* Empieza vacío */
+    height: 100%;                        /* Toda la altura */
+    background-color: var(--relleno);    /* Color del progreso */
+    transition: width .1s linear;        /* El ancho cambia suave (lo actualiza el JS) */
+}
+
+.descarga-icono, .descarga-texto {
+    position: relative;                  /* Por encima del relleno */
+    z-index: 1;                          /* Capa superior */
+}
+
+.descarga-icono { font-size: 22px; }     /* Tamaño de la flecha */
+
+/* =====================================================================
+   BLOQUE 5: ESTADOS (el JS pone y quita estas clases)
+   ===================================================================== */
+.descarga.cargando { color: #1b1b1b; }   /* Durante la carga el texto sigue oscuro: se lee sobre naranja y sobre verde */
+
+.descarga.cargando .descarga-icono {
+    animation: caer 0.8s ease-in infinite;   /* La flecha cae en bucle */
+}
+
+.descarga.hecho {
+    background-color: var(--hecho);      /* Botón verde al terminar */
+    color: #ffffff;                      /* Texto blanco */
+    animation: pop .5s ease;             /* Rebote de "terminado" */
+}
+
+.descarga.hecho .descarga-relleno { width: 100%; }  /* Relleno completo */
+
+/* =====================================================================
+   BLOQUE 6: ANIMACIONES (@keyframes)
+   ===================================================================== */
+@keyframes caer {                        /* La flecha cae y reaparece arriba */
+    0%   { transform: translateY(-14px); opacity: 0; }  /* Arriba, invisible */
+    40%  { opacity: 1; }                                /* Aparece */
+    100% { transform: translateY(14px);  opacity: 0; }  /* Abajo, se desvanece */
+}
+
+@keyframes pop {                         /* Rebote al terminar */
+    0%   { transform: scale(1); }        /* Tamaño normal */
+    50%  { transform: scale(1.12); }     /* Crece */
+    100% { transform: scale(1); }        /* Vuelve */
+}
+
+/* =====================================================================
+   BLOQUE 7: ACCESIBILIDAD (si el usuario no quiere animaciones)
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .descarga, .descarga * { animation: none !important; transition: none !important; } /* Sin movimiento */
+}

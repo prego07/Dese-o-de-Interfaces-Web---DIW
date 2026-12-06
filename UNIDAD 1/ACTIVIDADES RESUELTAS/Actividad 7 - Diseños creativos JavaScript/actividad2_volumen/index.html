@@ -1,0 +1,36 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Control de volumen creativo</title>          <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="estilos.css">          <!-- Enlaza el CSS -->
+</head>
+<body>
+    <main class="escena">                               <!-- Centra todo en pantalla -->
+        <h1>Volumen "al revés"</h1>                     <!-- Título -->
+        <p class="nota">Usabilidad desastrosa a propósito: la barra es VERTICAL, pero se maneja en HORIZONTAL y la izquierda sube el volumen.</p> <!-- Explica el reto (bad UI) -->
+
+        <div class="panel">                             <!-- Tarjeta con el control -->
+
+            <div class="medidor" aria-hidden="true">    <!-- Barra vertical (solo visual) -->
+                <div class="nivel" id="nivel"></div>    <!-- Relleno que sube y baja -->
+            </div>
+
+            <div class="mando">                         <!-- Zona de controles -->
+                <output id="numero" class="numero">50</output> <!-- Número de volumen (0-100) -->
+
+                <label for="deslizador">Volumen (de derecha a izquierda)</label> <!-- Etiqueta accesible del control -->
+                <input id="deslizador" class="deslizador" type="range" min="0" max="100" value="50"> <!-- Control HORIZONTAL (la derecha = silencio) -->
+
+                <div class="botones">                   <!-- Botones de acción -->
+                    <button id="btnSonido" type="button">&#9835; Probar sonido</button> <!-- Reproduce un pitido al volumen elegido -->
+                    <button id="btnMute" type="button" aria-pressed="false">Silenciar</button> <!-- Silencia / activa -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>                   <!-- Enlaza el JavaScript -->
+</body>
+</html>

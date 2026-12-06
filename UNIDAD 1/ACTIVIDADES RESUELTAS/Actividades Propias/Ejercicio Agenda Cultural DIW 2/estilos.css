@@ -1,0 +1,175 @@
+/* Agenda Cultural - CSS INCOMPLETO
+   Completa esta hoja de estilos para que la página se vea como la captura.
+   Los colores ya están puestos. Faltan propiedades de diseño y de colocación. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    background-color: #ECEFF3;
+    min-height: 100vh;            /* El body mide como mínimo toda la ventana */
+    display: flex;                /* Cabecera, cuerpo y pie en columna */
+    flex-direction: column;
+}
+
+.cabecera {
+    background-color: #088B86;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 46px;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: orangered;
+    text-decoration: underline;
+}
+ 
+nav a:focus-visible {
+    outline: 3px solid orangered;
+    outline-offset: 2px;
+}
+
+
+.cuerpo {
+    display: flex;                /* Lateral y principal, en fila */
+    flex: 1;
+}
+
+.filtros {
+    width: 337px;
+    flex-shrink: 0;
+    padding: 40px 30px 40px 46px;
+    border-right: 1px solid #D4D5D7;   /* La línea que separa el lateral */
+    
+}
+
+.filtros h2 {
+    font-size: 26px;
+}
+
+.filtros ul {
+    text-decoration: none;
+    list-style: none;
+    padding: 0;            /* Quita el sangrado que trae el ul */
+    margin: 0;
+}
+
+.filtros li {
+    margin-bottom: 16px;
+}
+
+
+.filtros a {
+    color: #323232;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 22px;
+}
+
+.filtros a:hover {
+    color: orangered;
+    text-decoration: underline;
+}
+
+.filtros a:focus-visible {
+    outline: 3px solid orangered;
+    outline-offset: 2px;
+}
+
+.principal {
+    flex:1;
+    padding: 40px 42px;           /* El aire va aquí, no en .cuerpo */
+}
+
+.tarjetas {
+    display: flex;
+    gap:20px;
+    
+}
+
+.tarjeta {
+    flex:1;
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.tarjeta span {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.tarjeta h3 {
+    margin: 0 0 8px;
+    font-size: 36px;
+}
+
+.categoria {
+    color: #088B86;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size:22px
+}
+
+.precio {
+    color: #FFFFFF;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.gratis {
+    background-color: #F7881F;
+
+}
+
+.de-pago {
+    background-color: #2880E1;
+}
+
+.pie {
+    background-color: #323232;
+    color: #FFFFFF;
+    padding: 24px 40px;
+    text-align: center;
+    font-size: 22px;
+}
+
+
+
+

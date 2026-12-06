@@ -1,0 +1,82 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación de caracteres (tildes, ñ) -->
+    <title>Ejercicio 5 - Flexbox</title>                              <!-- Título de la pestaña -->
+    <style>                                             /* Aquí empieza el CSS (método FLEXBOX) */
+
+        /* ---------- BLOQUE 1: BASE ---------- */
+        body {
+            margin: 20px;                               /* Margen alrededor de la página (el defecto es 8px) */
+        }
+
+        /* ---------- BLOQUE 2: CONTENEDOR GENERAL (fila) ---------- */
+        .contenedor {
+            display: flex;                              /* Izquierda y derecha, EN FILA */
+            gap: 19px;                                  /* Hueco entre las dos columnas grandes */
+            box-sizing: border-box;                     /* El padding cuenta dentro del tamaño */
+            width: 604px;                               /* Ancho total */
+            height: 524px;                              /* Alto total */
+            padding: 23px 27px 19px 22px;               /* Aire: arriba, derecha, abajo, izquierda */
+        }
+
+        /* ---------- BLOQUE 3: COLUMNA IZQUIERDA (columna) ---------- */
+        .izquierda {
+            display: flex;                              /* Flex para apilar sus hijos */
+            flex-direction: column;                     /* De ARRIBA a ABAJO */
+            gap: 15px;                                  /* Hueco entre la caja grande y la fila */
+            width: 350px;                               /* Ancho de la columna */
+        }
+        .aguamarina { height: 234px; background-color: #4ceba9; } /* Caja grande superior */
+
+        .fila {
+            display: flex;                              /* La fila inferior: subcolumna + magenta EN FILA */
+            gap: 15px;                                  /* Hueco entre ellas */
+            height: 233px;                              /* Alto de la fila */
+        }
+        .subcolumna {
+            display: flex;                              /* Flex para apilar rojo y naranja */
+            flex-direction: column;                     /* De ARRIBA a ABAJO */
+            gap: 15px;                                  /* Hueco entre las dos cajas */
+            width: 132px;                               /* Ancho de la subcolumna */
+        }
+        .rojo    { height: 68px;  background-color: #ff0000; } /* Caja roja baja */
+        .naranja { height: 150px; background-color: #ff6d00; } /* Caja naranja */
+        .magenta { flex: 1; background-color: #f000ff; }       /* Ocupa el ancho que sobra (203px) */
+
+        /* ---------- BLOQUE 4: COLUMNA DERECHA (columna) ---------- */
+        .derecha {
+            display: flex;                              /* Flex para apilar sus hijos */
+            flex-direction: column;                     /* De ARRIBA a ABAJO */
+            justify-content: space-between;             /* Reparte el hueco sobrante entre las 3 cajas (≈20px) */
+            width: 186px;                               /* Ancho de la columna */
+            height: 482px;                              /* Misma altura que la columna izquierda (234+15+233) */
+        }
+        .verde  { height: 117px; background-color: #387800; } /* Verde oscuro */
+        .azul   { height: 274px; background-color: #01509f; } /* Azul oscuro (alta) */
+        .marron { height: 51px;  background-color: #ca9e61; } /* Marrón claro (baja) */
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- ---------- BLOQUE HTML: estructura de divs ---------- -->
+<body>
+    <div class="contenedor">                            <!-- Contenedor general -->
+        <div class="izquierda">                         <!-- Columna izquierda (ancha) -->
+            <div class="aguamarina"></div>              <!-- Caja grande superior -->
+            <div class="fila">                          <!-- Fila inferior: dos subcolumnas -->
+                <div class="subcolumna">                <!-- Subcolumna estrecha -->
+                    <div class="rojo"></div>            <!-- Caja roja -->
+                    <div class="naranja"></div>         <!-- Caja naranja -->
+                </div>
+                <div class="magenta"></div>             <!-- Caja magenta (alta) -->
+            </div>
+        </div>
+        <div class="derecha">                           <!-- Columna derecha (estrecha) -->
+            <div class="verde"></div>                   <!-- Caja verde oscuro -->
+            <div class="azul"></div>                    <!-- Caja azul oscuro (alta) -->
+            <div class="marron"></div>                  <!-- Caja marrón claro (baja) -->
+        </div>
+    </div>
+</body>
+</html>

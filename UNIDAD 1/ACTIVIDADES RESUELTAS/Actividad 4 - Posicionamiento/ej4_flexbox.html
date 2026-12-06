@@ -1,0 +1,38 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación de caracteres (tildes, ñ) -->
+    <title>Ejercicio 4 - Flexbox</title>                              <!-- Título de la pestaña -->
+    <style>                                             /* Aquí empieza el CSS (método FLEXBOX) */
+
+        /* ---------- BLOQUE 1: BASE ---------- */
+        body {
+            margin: 20px;                               /* Margen alrededor de la página (el defecto es 8px) */
+        }
+
+        /* ---------- BLOQUE 2: MARCO (flex en columna) ---------- */
+        .marco {
+            display: flex;                              /* Activa flexbox */
+            flex-direction: column;                     /* Apila las cajas de ARRIBA a ABAJO */
+            gap: 8px;                                   /* Hueco de 8px entre cajas */
+            width: 345px;                               /* Ancho interior */
+            height: 308px;                              /* Alto interior: 150 + 8 + 150 */
+            padding: 8px;                               /* Aire entre el borde y las cajas */
+            border: 2px dotted #000000;                 /* Borde punteado negro */
+        }
+
+        /* ---------- BLOQUE 3: COLORES Y ALTURAS ---------- */
+        .naranja { background-color: #ff7f50; height: 150px; } /* Coral, 150px de alto */
+        .azul    { background-color: #6495ed; height: 150px; } /* Azul aciano, 150px de alto */
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- ---------- BLOQUE HTML: estructura de divs ---------- -->
+<body>
+    <div class="marco">                                 <!-- Marco exterior con borde punteado -->
+        <div class="naranja"></div>                     <!-- Caja superior (coral) -->
+        <div class="azul"></div>                        <!-- Caja inferior (azul claro) -->
+    </div>
+</body>
+</html>

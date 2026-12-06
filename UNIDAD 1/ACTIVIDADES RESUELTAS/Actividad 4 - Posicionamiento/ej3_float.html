@@ -1,0 +1,58 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación de caracteres (tildes, ñ) -->
+    <title>Ejercicio 3 - Float</title>                              <!-- Título de la pestaña -->
+    <style>                                             /* Aquí empieza el CSS (método FLOAT) */
+
+        /* ---------- BLOQUE 1: BASE ---------- */
+        body {
+            margin: 20px;                               /* Margen alrededor de la página (el defecto es 8px) */
+        }
+
+        /* ---------- BLOQUE 2: MARCO ---------- */
+        .marco {
+            width: 525px;                               /* Ancho interior: 259 + 7 + 259 */
+            height: 421px;                              /* Alto interior: 207 + 7 + 207 */
+            padding: 8px;                               /* Aire entre el borde y las cajas */
+            border: 2px solid #000000;                  /* Borde negro continuo */
+        }
+
+        /* ---------- BLOQUE 3: COLUMNAS (float) ---------- */
+        .columna {
+            float: left;                                /* Las dos columnas, una al lado de la otra */
+            width: 259px;                               /* Ancho de cada columna */
+        }
+        .derecha {
+            margin-left: 7px;                           /* Hueco de 7px entre las columnas */
+        }
+
+        /* ---------- BLOQUE 4: CAJAS ---------- */
+        .verde  { height: 207px; margin-bottom: 7px; } /* Alto 207px y hueco de 7px debajo */
+        .rojo   { height: 207px; }                      /* Alto 207px */
+        .azul   { height: 104px; margin-bottom: 7px; } /* Alto 104px y hueco de 7px debajo */
+        .morado { height: 310px; }                      /* Alto 310px */
+
+        /* ---------- BLOQUE 5: COLORES ---------- */
+        .verde   { background-color: #008000; }         /* Verde */
+        .rojo    { background-color: #ff0000; }         /* Rojo */
+        .azul    { background-color: #0000ff; }         /* Azul */
+        .morado  { background-color: #8a2be2; }         /* Morado (blueviolet) */
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- ---------- BLOQUE HTML: estructura de divs ---------- -->
+<body>
+    <div class="marco">                                 <!-- Marco exterior -->
+        <div class="columna izquierda">                 <!-- Columna izquierda -->
+            <div class="verde"></div>                   <!-- Caja verde (arriba) -->
+            <div class="rojo"></div>                    <!-- Caja roja (abajo) -->
+        </div>
+        <div class="columna derecha">                   <!-- Columna derecha -->
+            <div class="azul"></div>                    <!-- Caja azul (arriba, baja) -->
+            <div class="morado"></div>                  <!-- Caja morada (abajo, alta) -->
+        </div>
+    </div>
+</body>
+</html>

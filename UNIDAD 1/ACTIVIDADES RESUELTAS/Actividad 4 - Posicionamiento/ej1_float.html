@@ -1,0 +1,40 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación de caracteres (tildes, ñ) -->
+    <title>Ejercicio 1 - Float</title>                              <!-- Título de la pestaña -->
+    <style>                                             /* Aquí empieza el CSS (método FLOAT) */
+
+        /* ---------- BLOQUE 1: BASE ---------- */
+        body {
+            margin: 20px;                               /* Margen alrededor de la página (el defecto es 8px) */
+        }
+
+        /* ---------- BLOQUE 2: CONTENEDOR ---------- */
+        .bandera {
+            width: 639px;                               /* Ancho interior: 3 franjas de 213px */
+            height: 244px;                              /* Alto fijo (los float no dan altura al padre) */
+            border: 2px dotted #000000;                 /* Borde punteado negro de 2px */
+        }
+
+        /* ---------- BLOQUE 3: FRANJAS (float) ---------- */
+        .azul, .blanca, .roja {                         /* Reglas comunes a las tres franjas */
+            float: left;                                /* Se colocan una al lado de otra, hacia la izquierda */
+            width: 213px;                               /* 639 / 3 = 213px cada una */
+            height: 244px;                              /* Alto igual al del contenedor */
+        }
+        .azul { background-color: #0000ff; }            /* Franja azul */
+        .roja { background-color: #ff0000; }            /* Franja roja (la blanca no necesita color) */
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- ---------- BLOQUE HTML: estructura de divs ---------- -->
+<body>
+    <div class="bandera">                               <!-- Contenedor con el borde punteado -->
+        <div class="azul"></div>                        <!-- Franja izquierda (azul) -->
+        <div class="blanca"></div>                      <!-- Franja central (blanca, sin color de fondo) -->
+        <div class="roja"></div>                        <!-- Franja derecha (roja) -->
+    </div>
+</body>
+</html>

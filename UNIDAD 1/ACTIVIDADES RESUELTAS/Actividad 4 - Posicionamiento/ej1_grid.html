@@ -1,0 +1,37 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación de caracteres (tildes, ñ) -->
+    <title>Ejercicio 1 - Grid</title>                              <!-- Título de la pestaña -->
+    <style>                                             /* Aquí empieza el CSS (método GRID) */
+
+        /* ---------- BLOQUE 1: BASE ---------- */
+        body {
+            margin: 20px;                               /* Margen alrededor de la página (el defecto es 8px) */
+        }
+
+        /* ---------- BLOQUE 2: CONTENEDOR (grid) ---------- */
+        .bandera {
+            display: grid;                              /* Activa la rejilla */
+            grid-template-columns: repeat(3, 1fr);      /* 3 columnas iguales (1fr = 1 parte) */
+            width: 639px;                               /* Ancho interior */
+            height: 244px;                              /* Alto interior (la fila única se estira) */
+            border: 2px dotted #000000;                 /* Borde punteado negro de 2px */
+        }
+
+        /* ---------- BLOQUE 3: FRANJAS ---------- */
+        .azul { background-color: #0000ff; }            /* Franja azul */
+        .roja { background-color: #ff0000; }            /* Franja roja (la blanca no necesita color) */
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- ---------- BLOQUE HTML: estructura de divs ---------- -->
+<body>
+    <div class="bandera">                               <!-- Contenedor con el borde punteado -->
+        <div class="azul"></div>                        <!-- Franja izquierda (azul) -->
+        <div class="blanca"></div>                      <!-- Franja central (blanca, sin color de fondo) -->
+        <div class="roja"></div>                        <!-- Franja derecha (roja) -->
+    </div>
+</body>
+</html>

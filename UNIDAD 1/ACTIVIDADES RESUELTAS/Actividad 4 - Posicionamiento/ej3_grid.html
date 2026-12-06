@@ -1,0 +1,49 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación de caracteres (tildes, ñ) -->
+    <title>Ejercicio 3 - Grid</title>                              <!-- Título de la pestaña -->
+    <style>                                             /* Aquí empieza el CSS (método GRID) */
+
+        /* ---------- BLOQUE 1: BASE ---------- */
+        body {
+            margin: 20px;                               /* Margen alrededor de la página (el defecto es 8px) */
+        }
+
+        /* ---------- BLOQUE 2: MARCO (grid) ---------- */
+        .marco {
+            display: grid;                              /* Activa la rejilla */
+            grid-template-columns: 259px 259px;         /* Dos columnas de 259px */
+            grid-template-rows: 104px 96px 207px;       /* Tres filas: 104 + 96 + 207 */
+            gap: 7px;                                   /* Hueco de 7px entre filas y columnas */
+            width: 525px;                               /* Ancho interior: 259 + 7 + 259 */
+            height: 421px;                              /* Alto interior: 207 + 7 + 207 */
+            padding: 8px;                               /* Aire entre el borde y las cajas */
+            border: 2px solid #000000;                  /* Borde negro continuo */
+        }
+
+        /* ---------- BLOQUE 3: POSICIÓN DE CADA CAJA ---------- */
+        .verde  { grid-column: 1; grid-row: 1 / 3; }    /* Columna 1, ocupa las filas 1 y 2 (104+7+96 = 207px) */
+        .rojo   { grid-column: 1; grid-row: 3; }        /* Columna 1, fila 3 (207px) */
+        .azul   { grid-column: 2; grid-row: 1; }        /* Columna 2, fila 1 (104px) */
+        .morado { grid-column: 2; grid-row: 2 / 4; }    /* Columna 2, filas 2 y 3 (96+7+207 = 310px) */
+
+        /* ---------- BLOQUE 4: COLORES ---------- */
+        .verde   { background-color: #008000; }         /* Verde */
+        .rojo    { background-color: #ff0000; }         /* Rojo */
+        .azul    { background-color: #0000ff; }         /* Azul */
+        .morado  { background-color: #8a2be2; }         /* Morado (blueviolet) */
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- ---------- BLOQUE HTML: estructura de divs ---------- -->
+<body>
+    <div class="marco">                                 <!-- Marco exterior (la rejilla) -->
+        <div class="verde"></div>                       <!-- Caja verde -->
+        <div class="rojo"></div>                        <!-- Caja roja -->
+        <div class="azul"></div>                        <!-- Caja azul -->
+        <div class="morado"></div>                      <!-- Caja morada -->
+    </div>
+</body>
+</html>

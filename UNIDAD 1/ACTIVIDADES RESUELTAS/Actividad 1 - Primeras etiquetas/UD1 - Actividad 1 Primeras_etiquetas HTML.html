@@ -1,0 +1,78 @@
+<!DOCTYPE html>                                         <!-- Indica que es un documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; el idioma es español -->
+
+<!-- =====================================================================
+     BLOQUE 1: CABECERA TÉCNICA (head) - no se ve en la página
+     ===================================================================== -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación: permite tildes, ñ y «» -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Se adapta al ancho del dispositivo -->
+    <title>Primeras etiquetas</title>                   <!-- Título que sale en la pestaña del navegador -->
+</head>
+
+<!-- =====================================================================
+     BLOQUE 2: CUERPO (body) con el color de fondo de todo el documento
+     ===================================================================== -->
+<body style="background-color: #FFF8E1;">               <!-- Fondo crema claro: los textos siguen siendo visibles -->
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 3: ENCABEZADO 1 CENTRADO + PÁRRAFO "Esta es mi tarea 1"
+         --------------------------------------------------------------- -->
+    <h1 style="text-align: center;">NOMBRE APELLIDO1 APELLIDO2</h1>  <!-- Encabezado 1 con nombre y apellidos, centrado -->
+    <p style="font-family: Arial, sans-serif;">Esta es mi tarea 1</p> <!-- Párrafo con tipo de letra Arial -->
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 4: TRES SALTOS DE LÍNEA entre el párrafo y los encabezados
+         --------------------------------------------------------------- -->
+    <br>                                                <!-- Salto de línea 1 -->
+    <br>                                                <!-- Salto de línea 2 -->
+    <br>                                                <!-- Salto de línea 3 -->
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 5: ENCABEZADOS EN ORDEN INVERSO (del 6 al 1),
+                   con una línea de separación (hr) entre cada uno
+         --------------------------------------------------------------- -->
+    <h6>NOMBRE APELLIDO1 APELLIDO2 - login_iessanclemente</h6>  <!-- Encabezado 6 (el más pequeño) -->
+    <hr>                                                <!-- Línea horizontal de separación -->
+    <h5>NOMBRE APELLIDO1 APELLIDO2 - login_iessanclemente</h5>  <!-- Encabezado 5 -->
+    <hr>
+    <h4>NOMBRE APELLIDO1 APELLIDO2 - login_iessanclemente</h4>  <!-- Encabezado 4 -->
+    <hr>
+    <h3>NOMBRE APELLIDO1 APELLIDO2 - login_iessanclemente</h3>  <!-- Encabezado 3 -->
+    <hr>
+    <h2>NOMBRE APELLIDO1 APELLIDO2 - login_iessanclemente</h2>  <!-- Encabezado 2 -->
+    <hr>
+    <h1>NOMBRE APELLIDO1 APELLIDO2 - login_iessanclemente</h1>  <!-- Encabezado 1 (el más grande) -->
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 6: TRES TEXTOS ALINEADOS, cada uno con su color y su letra
+         --------------------------------------------------------------- -->
+    <p style="text-align: left; color: blue; font-family: Georgia, serif;">Texto alineado a la izquierda</p>
+    <!-- text-align: left = izquierda · color: blue = azul · font-family: Georgia = letra con serifa -->
+
+    <p style="text-align: right; color: green; font-family: 'Courier New', monospace;">Texto alineado a la derecha</p>
+    <!-- text-align: right = derecha · color: green = verde · font-family: Courier New = letra de máquina de escribir -->
+
+    <p style="text-align: center; color: red; font-family: Verdana, sans-serif;">Texto centrado</p>
+    <!-- text-align: center = centrado · color: red = rojo · font-family: Verdana = letra ancha sin serifa -->
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 7: FÓRMULA MATEMÁTICA, justo antes del pie de página
+         --------------------------------------------------------------- -->
+    <p style="font-family: 'Times New Roman', serif;">      <!-- Párrafo con otra letra distinta (Times New Roman) -->
+        (a<sup>2</sup> + b<sup>2</sup>) = a<sup>2</sup> + 2ab + b<sup>2</sup>
+        <!-- <sup> = superíndice: el 2 sube y queda como exponente -->
+    </p>
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 8: PIE DE PÁGINA con parte en negrita y parte en cursiva
+         --------------------------------------------------------------- -->
+    <footer>                                            <!-- Etiqueta semántica de pie de página -->
+        <p style="font-family: 'Trebuchet MS', sans-serif;"> <!-- Párrafo con una letra más (Trebuchet MS) -->
+            &laquo;Aquí termina la <strong>página</strong>, hasta <em>otra</em>&raquo;
+            <!-- &laquo; y &raquo; = comillas « » · <strong> = negrita · <em> = cursiva -->
+        </p>
+    </footer>
+
+</body>
+</html>

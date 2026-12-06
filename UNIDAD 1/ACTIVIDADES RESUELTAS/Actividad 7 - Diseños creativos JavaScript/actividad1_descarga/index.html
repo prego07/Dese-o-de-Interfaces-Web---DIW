@@ -1,0 +1,24 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ, símbolos) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Botón de descarga creativo</title>           <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="estilos.css">          <!-- Enlaza el CSS -->
+</head>
+<body>
+    <main class="escena">                               <!-- Contenedor que centra el botón en pantalla -->
+        <h1>Botón de descarga</h1>                      <!-- Título de la página -->
+
+        <button id="btnDescarga" class="descarga" type="button" aria-live="polite"> <!-- El botón (aria-live: los lectores de pantalla anuncian los cambios) -->
+            <span class="descarga-relleno"></span>      <!-- Capa de color que se va llenando de izquierda a derecha -->
+            <span class="descarga-icono" aria-hidden="true">&#11015;</span> <!-- Flecha hacia abajo (decorativa) -->
+            <span class="descarga-texto">Descargar</span> <!-- Texto que cambia según el estado -->
+        </button>
+
+        <p class="nota">Pulsa el botón: la flecha cae, el botón se llena y al terminar aparece un check.</p> <!-- Explicación -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- Enlaza el JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>

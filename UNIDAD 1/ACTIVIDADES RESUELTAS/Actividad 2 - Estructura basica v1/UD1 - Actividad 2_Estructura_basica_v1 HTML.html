@@ -1,0 +1,126 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Raíz del documento; idioma español -->
+
+<!-- =====================================================================
+     BLOQUE 1: CABECERA TÉCNICA (head) con el CSS de la página
+     ===================================================================== -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación: tildes, ñ, comillas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Se adapta al ancho del dispositivo -->
+    <title>Estructura básica v1</title>                 <!-- Título de la pestaña del navegador -->
+
+    <style>                                             /* Aquí empieza el CSS (hoja de estilos interna) */
+
+        /* ---------- 1.1 PÁGINA (body) ---------- */
+        body {
+            width: 800px;                               /* La página mide 800px de ancho (el ancho de la imagen) */
+            background-color: #EEEEEE;                  /* Fondo gris muy claro alrededor de la estructura */
+            font-family: Verdana, sans-serif;           /* Tipo de letra de toda la página */
+        }
+
+        /* ---------- 1.2 CABECERA (#cabeceira) ---------- */
+        #cabeceira {                                    /* "#" = selector por id */
+            background-color: #000000;                  /* Fondo negro */
+            color: #FFFF99;                             /* Texto amarillo claro */
+            height: 70px;                               /* Altura de la franja */
+        }
+
+        #cabeceira p {                                  /* El párrafo que está dentro de la cabecera */
+            margin: 0;                                  /* Sin margen, para que no descuadre */
+            padding: 0 10px;                            /* 10px de aire a izquierda y derecha */
+            line-height: 70px;                          /* Altura de línea = altura de la franja: centra el texto en vertical */
+        }
+
+        /* ---------- 1.3 NAVEGACIÓN (#navegacion): columna izquierda ---------- */
+        #navegacion {
+            float: left;                                /* Se coloca a la izquierda y el contenido se pone a su lado */
+            width: 220px;                               /* Ancho de la columna */
+            height: 520px;                              /* Alto de la columna */
+            background-color: #999999;                  /* Gris medio */
+        }
+
+        #navegacion ul {                                /* La lista de enlaces dentro de la navegación */
+            list-style: none;                           /* Sin viñetas */
+            margin: 0;                                  /* Sin margen */
+            padding: 36px 0 0 59px;                     /* 36px arriba y 59px a la izquierda (separa los enlaces del borde) */
+        }
+
+        #navegacion a {                                 /* Los enlaces de la navegación */
+            color: #00FF00;                             /* Verde fosforito */
+            text-decoration: none;                      /* Sin subrayado */
+        }
+
+        #navegacion a:hover {                           /* Cuando el ratón está encima */
+            text-decoration: underline;                 /* Aparece el subrayado (como "Enlace 2" en la imagen) */
+        }
+
+        /* ---------- 1.4 CONTENIDO (#contido): columna derecha ---------- */
+        #contido {
+            float: left;                                /* También flota a la izquierda: queda al lado de la navegación */
+            width: 580px;                               /* 220px + 580px = 800px: llena todo el ancho */
+            height: 520px;                              /* Misma altura que la navegación */
+            background-color: #DDDDDD;                  /* Gris claro */
+            padding: 10px;                              /* Aire interior */
+            box-sizing: border-box;                     /* El padding cuenta dentro de los 580px (si no, se pasaría de ancho) */
+        }
+
+        #contido h2 {                                   /* El título dentro del contenido */
+            color: #CC00CC;                             /* Magenta */
+        }
+
+        /* ---------- 1.5 PIE (#pe) ---------- */
+        #pe {
+            clear: both;                                /* Se coloca DEBAJO de los dos bloques flotantes */
+            background-color: #BBBBBB;                  /* Gris */
+            color: #990000;                             /* Rojo oscuro */
+            height: 70px;                               /* Altura de la franja */
+            text-align: center;                         /* Texto centrado en horizontal */
+        }
+
+        #pe p {                                         /* El párrafo dentro del pie */
+            margin: 0;                                  /* Sin margen */
+            line-height: 70px;                          /* Centra el texto en vertical */
+        }
+
+    </style>                                            <!-- Aquí termina el CSS -->
+</head>
+
+<!-- =====================================================================
+     BLOQUE 2: CUERPO (body): los cuatro divs, de arriba abajo
+     ===================================================================== -->
+<body>
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 2.1: CABECERA
+         --------------------------------------------------------------- -->
+    <div id="cabeceira">                                <!-- div con id "cabeceira" (como pide el enunciado) -->
+        <p>Párrafo en la cabecera de la página.</p>     <!-- Texto de la cabecera -->
+    </div>
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 2.2: NAVEGACIÓN (columna izquierda)
+         --------------------------------------------------------------- -->
+    <div id="navegacion">                               <!-- div con id "navegacion" -->
+        <ul>                                            <!-- Lista de enlaces -->
+            <li><a href="#">Enlace 1</a></li>           <!-- Enlace 1 -->
+            <li><a href="#">Enlace 2</a></li>           <!-- Enlace 2 -->
+            <li><a href="#">Enlace 3</a></li>           <!-- Enlace 3 -->
+        </ul>
+    </div>
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 2.3: CONTENIDO (columna derecha)
+         --------------------------------------------------------------- -->
+    <div id="contido">                                  <!-- div con id "contido" -->
+        <h2>Ejemplo: Uso del elemento "div" y del atributo <em>id</em></h2> <!-- Título; <em> = cursiva en "id" -->
+    </div>
+
+    <!-- ---------------------------------------------------------------
+         BLOQUE 2.4: PIE
+         --------------------------------------------------------------- -->
+    <div id="pe">                                       <!-- div con id "pe" -->
+        <p>Párrafo en el pie de la página.</p>          <!-- Texto del pie -->
+    </div>
+
+</body>
+</html>
