@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Chegar e encher · Restaurante galego en Santiago de Compostela
+    </title>
+
+    <!-- Carga nuestra tipografia desde Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />      
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    
+    <link rel="stylesheet" href="estilos_index.css" />
+  </head>
+  <body>
+    <!-- ===== CABECERA ===== -->
+    <header id="cabecera">
+      <a href="#portada" id="enlace-logo">
+        <!-- es un enlace: al pulsar el logo, la página te lleva al inicio -->
+        <img
+          src="img/logo_chegar_e_encher_crema.png"
+          alt="Chegar e encher, logotipo"
+        />
+      </a>
+      <nav id="menu-principal">
+        <!-- menú de navegación-->
+        <ul>
+          <!-- lista desordenada (con puntitos) -->
+          <li><a href="#portada">Inicio</a></li>
+          <!-- li cada elemento de la lista-->
+          <li><a href="#conocenos">Conócenos</a></li>
+          <!-- # es un enlace -->
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="contenido-principal">
+      <!-- todo el contenido que no es cabecera ni pie. Solo hay uno por página -->
+
+      <!-- ===== PORTADA ===== -->
+      <section id="portada">
+        <!-- Cada zona (portada, conócenos, carta, contacto) será una -->
+        <div id="portada-contenido">
+          <!-- solo agrupa cosas para poder moverlas juntas con CSS -->
+          <h1 id="titulo-principal">Chegar e encher</h1>
+          <!--Titulo principal-->
+          <p id="lema">O que non mata engorda</p>
+          <div id="portada-botones">
+            <a href="#carta" id="boton-ver-carta" class="boton boton-principal"
+              >Ver la carta</a
+            >
+            <a
+              href="#contacto"
+              id="boton-como-llegar"
+              class="boton boton-secundario"
+              >Cómo llegar</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONÓCENOS ===== -->
+      <section id="conocenos">
+        <h2>Conócenos</h2>
+        <div id="conocenos-contenido">
+          <figure id="conocenos-video">
+            <video
+              id="video-restaurante"
+              controls
+              preload="metadata"
+              poster="img/conocenos/conocenos_cocina.jpg"
+            >
+              <source src="video/video_chegar_e_encher.mp4" type="video/mp4" />
+              <source
+                src="video/video_chegar_e_encher.webm"
+                type="video/webm"
+              />
+              Tu navegador no puede reproducir este video.
+            </video>
+            <figcaption>Así se cocina en Chegar e encher</figcaption>
+            <!-- pie explicativo -->
+          </figure>
+
+          <div id="conocenos-texto">
+            <p>
+              Chegar e encher nació en Compostela con una idea sencilla: que
+              nadie se vaya con hambre. Cocinamos pulpo con recetas de toda la
+              vida y no tiramos nada: hasta el caldo de cocción acaba en nuestro
+              arroz meloso.
+            </p>
+            <ul id="conocenos-datos">
+              <li>
+                <h3>Pulpo de la ría</h3>
+                <p>Producto fresco cada día</p>
+              </li>
+              <li>
+                <h3>Recetas caseras</h3>
+                <p>Como en casa de la abuela</p>
+              </li>
+              <li>
+                <h3>Cero desperdicio</h3>
+                <p>Hasta el caldo se aprovecha</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CARTA ===== -->
+      <section id="carta">
+        <h2>Carta</h2>
+
+        <div id="carta-aperitivos" class="carta-grupo">
+          <h3>Aperitivos</h3>
+          <ul class="carta-lista">
+            <li>
+              <article id="plato-pimientos" class="tarjeta-plato">
+                <!-- Contenido independiente que puede distribuirse o reutilizarse por separado-->
+                <img
+                  src="img/carta/01_pimientos_padron.jpg"
+                  alt="Pimientos de Padrón fritos con sal gruesa"
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Pimientos de Padrón</h4>
+                  <p>Fritos con sal gruesa. Unos pican, outros non.</p>
+                  <p class="precio">6,50 €</p>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article id="plato-queso" class="tarjeta-plato">
+                <img
+                  src="img/carta/02_queso_tetilla_membrillo.jpg"
+                  alt="Queso de tetilla con dulce de membrillo y nueces sobre tabla de madera"
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Queso tetilla con membrillo</h4>
+                  <p>Queso tetilla gallego con dulce de membrillo y nueces.</p>
+                  <p class="precio">8,50 €</p>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article id="plato-zamburinas" class="tarjeta-plato">
+                <img
+                  src="img/carta/03_zamburinas.jpg"
+                  alt="Zamburiñas a la plancha con ajo, perejil y un chorrito de aceite. Presentadas en su concha en plato blanco"
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Zamburiñas a la plancha</h4>
+                  <p>Con ajo, perejil y un chorrito de aceite.</p>
+                  <p class="precio">12,00 €</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+
+        <div id="carta-pulpo" class="carta-grupo">
+          <h3>Pulpo</h3>
+          <ul class="carta-lista">
+            <li>
+              <article id="plato-pulpo-feira" class="tarjeta-plato">
+                <!-- Contenido independiente que puede distribuirse o reutilizarse por separado-->
+                <img
+                  src="img/carta/04_pulpo_a_feira.jpg"
+                  alt="Pulpo estilo a feira con cachelos presentado en plato de madera"
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Pulpo á feira</h4>
+                  <p>
+                    Cocido en caldero de cobre, sobre cachelos, con pimentón y
+                    aceite.
+                  </p>
+                  <p class="precio">16,00 €</p>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article id="plato-pulpo-brasa" class="tarjeta-plato">
+                <img
+                  src="img/carta/05_pulpo_a_brasa.jpg"
+                  alt="Pulpo á brasa con cachelos y salsa alioli presentado en plato de barro"
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Pulpo á brasa</h4>
+                  <p>
+                    Con cachelos y alioli suave.
+                  </p>
+                  <p class="precio">19,00 €</p>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article id="plato-arroz-pulpo" class="tarjeta-plato">
+                <img
+                  src="img/carta/06_arroz_meloso_polbo.jpg"
+                  alt="Arroz caldoso con pulpo presentado en cazuela de barro."
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Arroz meloso de pulpo (2 pers.)</h4>
+                  <p>
+                    Arroz caldoso con el caldo de cocción del pulpo, sofrito
+                    tradicional y tiernos rejos.
+                  </p>
+                  <p class="precio">34,00 €</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+
+        <div id="carta-postres" class="carta-grupo">
+          <h3>Postres</h3>
+          <ul class="carta-lista">
+            <li>
+              <article id="plato-tarta" class="tarjeta-plato">
+                <!-- Contenido independiente que puede distribuirse o reutilizarse por separado-->
+                <img
+                  src="img/carta/07_tarta_santiago.jpg"
+                  alt="Tarta de Santiago con la cruz de Santiago y en plato blanco"
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Tarta de Santiago</h4>
+                  <p>La clásica de almendra, con la cruz de Santiago.</p>
+                  <p class="precio">5,50 €</p>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article id="plato-filloas" class="tarjeta-plato">
+                <img
+                  src="img/carta/08_filloas_crema.jpg"
+                  alt="Filloas rellenas de crema presentadas en plato blanco y rollitos de canela en mesa de madera rústica"
+                />
+                <div class="tarjeta-cuerpo">
+                  <h4>Filloas con crema</h4>
+                  <p>Rellenas de crema pastelera y un toque de canela.</p>
+                  <p class="precio">5,50 €</p>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <aside id="carta-reserva">   <!-- Contenido complementario relacionado con el entorno -->
+                <img
+                  src="img/logo_chegar_e_encher_azul.png"
+                  alt="Chegar e encher, logotipo"
+                />
+                <p>Reserva tu mesa y ven con hambre</p>
+                <a
+                  href="#contacto"
+                  id="boton-reservar"
+                  class="boton boton-principal"
+                  >Reservar mesa</a
+                >
+              </aside>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== CONTACTO ===== -->
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <div id="contacto-contenido">
+
+          <div id="contacto-info">
+            <address id="datos-restaurante">
+              <p id="dato-direccion">Rúa do Franco, 12 · 15705 Santiago de Compostela</p>
+              <p id="dato-telefono">Teléfono: <a href="tel:+34981000000">981 000 000</a></p>
+              <p id="dato-horario">Horario: martes a domingo, 13:00–16:00 y 20:00–23:30. Lunes cerrado.</p>
+              <p id="dato-email">Email: <a href="mailto:info@chegarencher.gal">info@chegarencher.gal</a></p>
+            </address>
+
+            <div id="mapa">
+              <iframe id="mapa-google"
+                src="https://www.google.com/maps?q=R%C3%BAa+do+Franco+12+Santiago+de+Compostela&output=embed"
+                title="Mapa con la ubicación de Chegar e encher en la Rúa do Franco, Santiago de Compostela"
+                loading="lazy"></iframe>
+            </div>
+          </div>
+
+                    <form id="formulario-contacto" action="#" method="post" novalidate>
+            <h3>Escríbenos</h3>
+
+            <div class="campo">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" name="nombre" autocomplete="name">
+              <p class="mensaje-error" id="error-nombre" role="alert"></p>
+            </div>
+
+            <div class="campo">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email">
+              <p class="mensaje-error" id="error-email" role="alert"></p>
+            </div>
+
+            <div class="campo">
+              <label for="mensaje">Mensaje *</label>
+              <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+              <p class="mensaje-error" id="error-mensaje" role="alert"></p>
+            </div>
+
+            <button type="submit" id="boton-enviar" class="boton boton-principal">Enviar mensaje</button>
+            <p id="mensaje-exito" hidden>¡Gracias! Hemos recibido tu mensaje y te responderemos lo antes posible.</p>
+          </form>
+
+        </div>
+      </section>
+
+    </main>
+
+        <!-- ===== PIE ===== -->
+    <footer id="pie">
+
+      <div id="pie-marca">
+        <img src="img/logo_chegar_e_encher_crema.png" alt="Chegar e encher, logotipo">
+        <p>O que non mata engorda</p>
+      </div>
+
+      <nav id="pie-navegacion" aria-label="Navegación del pie de página">
+        <h2>Navegación</h2>
+        <ul>
+          <li><a href="#portada">Inicio</a></li>
+          <li><a href="#conocenos">Conócenos</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div id="pie-redes">
+        <h2>Síguenos</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        </ul>
+        <p>Tel. <a href="tel:+34981000000">981 000 000</a></p>
+        <p><a href="mailto:info@chegarencher.gal">info@chegarencher.gal</a></p>
+      </div>
+
+      <p id="pie-autor">© 2026 Chegar e encher · JCGP · Proyecto académico</p>
+
+    </footer>
+
+    <script src="js/script_index.js"></script>
+
+  </body>
+</html>

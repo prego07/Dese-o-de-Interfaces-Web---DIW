@@ -1,0 +1,24 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividad 7 - Login</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="../comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta">                              <!-- Tarjeta centrada con el contenido -->
+        <h1>Actividad 7: iniciar sesión</h1>            <!-- Título -->
+        <form id="formulario">                          <!-- Formulario (Enter también lo envía) -->
+            <label for="usuario">Usuario</label>        <!-- Etiqueta usuario -->
+            <input id="usuario" type="text" autocomplete="username" required> <!-- Campo usuario (obligatorio) -->
+            <label for="clave">Contraseña</label>       <!-- Etiqueta contraseña -->
+            <input id="clave" type="password" autocomplete="current-password" required> <!-- Campo contraseña (oculta lo que se escribe) -->
+            <button type="submit">Iniciar sesión</button> <!-- Botón de envío -->
+        </form>
+        <p class="resultado" id="salida" aria-live="polite"></p> <!-- Aviso en pantalla -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>

@@ -1,0 +1,578 @@
+/* ===== VARIABLES ===== */
+:root {      /* Con root definimos la paleta de colores, luego se usa con var(--azul) */
+  --azul: #0B3C5D;
+  --crema: #F6F0E4;
+  --ambar: #E8A317;
+  --tinta: #1F2A33;
+  --gris: #5B6770;
+  --blanco: #FFFFFF;
+  --error: #B3261E;
+
+  --fuente-titulos: "Lora", Georgia, serif;
+  --fuente-texto: "Inter", Arial, sans-serif;
+}
+
+/* ===== BASE ===== */
+* {         /* *es todo: quita los margenes y rellenos, yo decido los espacios */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background-color: var(--blanco);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;   /* los enlaces dejan de ser azules y heredan el color del texto que los rodea*/
+}
+
+ul {
+  list-style: none; /* quita los puntitos de las listas */
+}
+
+/* ===== CABECERA ===== */
+#cabecera {
+  display: flex;    /* pone sus hijos (el logo y el menú) en fila */
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 95px;   /* relleno: 16 arriba y abajo, 95 a izquierda y derecha */
+  background-color: var(--azul);
+}
+
+#enlace-logo img {   /* selecciona la imagen que está dentro de ese enlace */
+  height: 56px;
+  width: auto;
+}
+
+#menu-principal ul {  /* pone los cuatro enlaces en fila, con 32 px entre ellos */
+  display: flex;
+  gap: 32px;
+}
+
+#menu-principal a {
+  color: var(--crema);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+#menu-principal a:hover {  /* que cuando el ratón pasa por encima. "Carta" se vuelve ámbar.*/
+  color: var(--ambar);
+}
+
+#menu-principal a:focus-visible {  /* lo que ves cuando navegas con el teclado (Tab) y un enlace está seleccionado */
+  outline: 2px solid var(--ambar);
+  outline-offset: 4px;
+}
+
+/* ===== BOTONES ===== */
+.boton {
+  display: inline-block;    /* que el enlace tenga relleno y alto como un botón */
+  padding: 14px 28px;       /* es el aire de dentro */
+  border: 2px solid transparent;
+  border-radius: 8px;       /* redondea las esquinas */
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.boton-principal {
+  background-color: var(--ambar);
+  color: var(--azul);
+}
+
+.boton-principal:hover {
+  background-color: #F2B53A;
+  transform: translateY(-2px);    /* sube el botón 2 px, como si lo levantaras un poco */
+}
+
+.boton-secundario {
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+.boton-secundario:hover {
+  background-color: var(--crema);
+  color: var(--azul);
+}
+ 
+.boton:focus-visible {    /* Foco del teclado en los botones: aro doble para que se vea sobre fondo claro y oscuro */
+    outline: 3px solid var(--azul);        /* aro exterior azul, de 3 px: se ve sobre fondos claros */
+    outline-offset: 2px;                  /* deja 2 px de hueco entre el botón y el aro */
+    box-shadow: 0 0 0 2px var(--crema);   /* rellena ese hueco de crema: se ve sobre la foto oscura */
+}
+
+/* ===== PORTADA ===== */
+#portada {
+  display: flex;            /* Con display: flex y align-items: center el bloque de texto queda centrado en vertical. */
+  align-items: center;
+  min-height: 600px;        /* es la altura mínima de la portada */
+  padding: 0 95px;
+  background-image:         /* pone la foto de fondo */
+    linear-gradient(rgba(31, 42, 51, 0.55), rgba(31, 42, 51, 0.55)),   /* es como un papel de seda oscuro sobre la foto*/
+    url("img/Portada_pulpo.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--crema);
+}
+
+#portada-contenido {
+  max-width: 640px;   /* evita que el texto se estire a todo el ancho */
+}
+
+#titulo-principal {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+#lema {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: 24px;
+  margin-bottom: 32px;
+}
+
+#portada-botones {
+  display: flex;
+  gap: 16px;
+}
+
+/* ===== TÍTULOS DE SECCIÓN (común) ===== */
+section h2 {     /* todos los h2 que estén dentro de una section */
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 40px;
+  color: var(--azul);
+  margin-bottom: 40px;
+}
+
+/* ===== CONÓCENOS ===== */
+#conocenos {
+  padding: 80px 95px;
+  background-color: var(--crema);
+}
+
+#conocenos-contenido {
+  display: grid;     /* convierte la caja en un tablero */
+  grid-template-columns: 1fr 1fr;  /* lo divide en dos columnas iguales. fr - fracción de espacio disponible */
+  gap: 64px;       /* hueco entre columnas */
+  align-items: center;  /* centra las dos columnas en vertical */ 
+}
+
+#conocenos-video video {
+  width: 100%;     /* hace que se adapte a su columna en lugar de mostrarse a su tamaño real */
+  border-radius: 12px;
+}
+
+#conocenos-video figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+#conocenos-texto > p {   /* usa el símbolo >, que significa solo los hijos directos */
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+#conocenos-datos {
+  display: flex;
+  flex-direction: column;  /* pone los elementos del flex uno debajo de otro, en vez de en fila */
+  gap: 20px;
+}
+
+#conocenos-datos li {
+  padding-left: 16px;
+  border-left: 4px solid var(--ambar);   /* pinta la rayita ámbar a la izquierda de cada dato */
+}
+
+#conocenos-datos h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--azul);
+}
+
+#conocenos-datos p {
+  color: var(--gris);
+}
+
+
+/* ===== CARTA ===== */
+#carta {
+  padding: 80px 95px;
+  background-color: var(--blanco);
+}
+
+.carta-grupo {
+  margin-bottom: 64px;
+}
+
+.carta-grupo:last-child {   /* pseudo-selector: "el último grupo" */
+  margin-bottom: 0;    /* Le quita el margen de abajo para que no sobre hueco al final de la sección */
+}
+
+.carta-grupo > h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--azul);
+  margin-bottom: 32px;
+}
+
+.carta-lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* es lo mismo que escribir 1fr 1fr 1fr: tres columnas iguales */
+  gap: 32px;
+}
+
+.tarjeta-plato {
+  height: 100%;
+  background-color: var(--crema);
+  border-radius: 12px;
+  overflow: hidden;  /* recortar con tijeras lo que sobresale de la caja. Lo necesitamos para que la foto respete las esquinas redondeadas de la tarjeta */
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-plato:hover {
+  transform: translateY(-4px);    /* sube 4 px y le pone sombra al pasar el ratón */
+  box-shadow: 0 8px 20px rgba(31, 42, 51, 0.15); /* sombra: desplazamiento horizontal, vertical, difuminado y color */
+}
+
+.tarjeta-plato img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;   /* hace que la foto llene su marco de 260 px de alto sin deformarse, recortando lo que sobre. Sin eso, todas las fotos se estirarían */
+}
+
+.tarjeta-cuerpo {
+  padding: 20px 24px 24px;
+}
+
+.tarjeta-cuerpo h4 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--azul);
+  margin-bottom: 8px;
+}
+
+.tarjeta-cuerpo p {
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.tarjeta-cuerpo .precio {   /* cuando dos reglas chocan, gana la más específica. un id pesa más que una clase, y una clase más que una etiqueta */
+  margin-top: 12px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+#carta-reserva {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+
+#carta-reserva img {
+  width: 200px;
+  height: auto;
+}
+
+#carta-reserva p {
+  font-family: var(--fuente-titulos);
+  font-size: 20px;
+  color: var(--azul);
+}
+
+/* ===== CONTACTO ===== */
+#contacto {
+  padding: 80px 95px;
+  background-color: var(--crema);
+}
+
+#contacto-contenido {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;  /* hace que las dos columnas empiecen arriba, no centradas*/
+}
+
+#datos-restaurante {
+  font-style: normal;    /* quita la cursiva que <address> trae por defecto. */
+  margin-bottom: 32px;
+}
+
+#datos-restaurante p {
+  margin-bottom: 12px;
+}
+
+#datos-restaurante a {
+  color: var(--azul);
+  font-weight: 500;
+}
+
+#mapa iframe {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* --- Formulario --- */
+#formulario-contacto {
+  padding: 40px;
+  background-color: var(--blanco);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(31, 42, 51, 0.08);
+}
+
+#formulario-contacto h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--azul);
+  margin-bottom: 24px;
+}
+
+.campo {
+  margin-bottom: 20px;
+}
+
+.campo label {
+  display: block;    /* hace que cada etiqueta ocupe su propia línea encima del campo, en lugar de ponerse al lado. */
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--gris);
+  border-radius: 8px;
+  font-family: inherit;    /* los formularios no heredan la fuente por su cuenta, y sin esto saldrían con la de sistema */
+  font-size: 16px;
+  color: var(--tinta);
+  background-color: var(--blanco);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:hover,      /* el ratón encima: el borde se vuelve azul.*/
+.campo textarea:hover {
+  border-color: var(--azul);
+}
+
+.campo input:focus,     /* el campo seleccionado para escribir: un aro azul de 3 px alrededor */ 
+.campo textarea:focus {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+  border-color: var(--azul);
+}
+
+/* --- Estado de error (lo activará el JS) --- */
+.mensaje-error {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.mensaje-error:empty {   /* esconde el aviso mientras esté vacío*/
+  display: none;
+}
+
+.campo-invalido input,      /* error: borde rojo más grueso. Se muestra solo cuando el JS escribe dentro */
+.campo-invalido textarea {
+  border: 2px solid var(--error);
+}
+
+/* --- Botón y mensaje de éxito --- */
+#boton-enviar {
+  width: 100%;
+  font-family: inherit;
+}
+
+#mensaje-exito {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #E6F4EA;
+  color: #14532D;
+}
+
+/* ===== PIE ===== */
+#pie {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;   /* tres columnas de distinto ancho */
+  gap: 48px;
+  padding: 64px 95px 32px;
+  background-color: var(--azul);
+  color: var(--crema);
+}
+
+#pie-marca img {
+  width: 140px;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+#pie-marca p {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: 20px;
+}
+
+#pie h2 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+#pie li,
+#pie-redes p {
+  margin-bottom: 8px;
+}
+
+#pie a {
+  text-decoration: none;
+}
+
+#pie a:hover {    /* ámbar con subrayado al pasar el ratón */
+  color: var(--ambar);
+  text-decoration: underline;
+}
+
+#pie a:focus-visible {   /* aro ámbar al navegar con el teclado */
+  outline: 2px solid var(--ambar);
+  outline-offset: 4px;
+}
+
+#pie-autor {
+  grid-column: 1 / -1;   /* desde la primera línea de la cuadrícula hasta la última */
+                         /* El resultado es que el texto de autor ocupa toda la fila de abajo, por debajo de las tres columnas */
+  padding-top: 24px;
+  border-top: 1px solid rgba(246, 240, 228, 0.3);   /* pinta una línea fina semitransparente que separa los créditos */
+  font-size: 14px;
+}
+
+
+
+
+/* ===== DISEÑO ADAPTABLE ===== */
+
+/* cuando dos reglas tienen la misma fuerza, gana la que está más abajo. 
+Al ponerlas al final, ganan a las de escritorio solo cuando se cumple la condición.*/
+
+/* --- Tableta: hasta 992px --- */
+@media (max-width: 992px) {
+  #cabecera,
+  #portada,
+  #conocenos,
+  #carta,
+  #contacto,
+  #pie {                  /* Los márgenes laterales bajan de 95 px a 40 px (tableta)*/
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  #conocenos-contenido,
+  #contacto-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .carta-lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Móvil: hasta 768px --- */
+@media (max-width: 768px) {    /* todo lo de dentro solo vale mientras la pantalla mida 992 px o menos */
+  #cabecera {
+    flex-direction: column;    /* en la cabecera apila el logo y el menú uno encima del otro */
+    gap: 12px;
+    padding: 16px 24px;        
+  }
+
+  #menu-principal ul {
+    flex-wrap: wrap;       /* permite que, si los enlaces no caben en una fila, 
+                           salten a la siguiente línea en lugar de salirse de la pantalla */
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  #portada,
+  #conocenos,
+  #carta,
+  #contacto,
+  #pie {                 /* Los márgenes laterales bajan de 95 px a 24 px (movil)*/
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #portada {
+    min-height: 480px;
+  }
+
+  #titulo-principal {    /* El título baja de 64 a 44 px */
+    font-size: 44px;
+  }
+
+  #lema {
+    font-size: 20px;
+  }
+
+  #portada-botones {
+    flex-wrap: wrap;
+  }
+
+  section h2 {         /* Los h2 bajan de 40 a 32 px*/
+    font-size: 32px;
+  }
+
+  .carta-lista {
+    grid-template-columns: 1fr;  /* pasamos de dos columnas a una */
+  }
+
+  #formulario-contacto {
+    padding: 24px;
+  }
+
+  #pie {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* El método seguido, partir de la versión de escritorio y 
+recortar hacia abajo con max-width, se llama desktop-first. 
+Lo contrario, mobile-first, parte del móvil y amplía hacia arriba con min-width. */

@@ -1,0 +1,20 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividad 3 - Campo de texto</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="../comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta">                              <!-- Tarjeta centrada con el contenido -->
+        <h1>Actividad 3: campo de texto</h1>            <!-- Título -->
+        <label for="nombre">Nombre</label>              <!-- Etiqueta ligada al campo (for = id) -->
+        <input id="nombre" type="text" autocomplete="given-name"> <!-- Campo de texto -->
+        <button id="btn" type="button">Mostrar en consola</button> <!-- Botón -->
+        <p class="resultado" id="salida" aria-live="polite"></p> <!-- Aviso en pantalla (extra) -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>

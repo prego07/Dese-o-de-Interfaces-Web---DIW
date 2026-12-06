@@ -1,0 +1,35 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividades - Elementos básicos de la interfaz</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta ancha">                        <!-- Tarjeta ancha -->
+        <h1>Elementos básicos de la interfaz</h1>       <!-- Título -->
+
+        <div class="selector">                          <!-- Select y botón en fila -->
+            <label for="actividad" class="oculto-visual">Actividad</label> <!-- Etiqueta (accesible) -->
+            <select id="actividad">                     <!-- Elemento para seleccionar actividad -->
+                <option value="act01_boton">1 · Botón</option>
+                <option value="act02_aceptar_cancelar">2 · Aceptar / Cancelar</option>
+                <option value="act03_campo_texto">3 · Campo de texto</option>
+                <option value="act04_saludo">4 · Saludo</option>
+                <option value="act05_prompt_alert">5 · Edad (prompt y alert)</option>
+                <option value="act06_color">6 · Menú de colores</option>
+                <option value="act07_login">7 · Iniciar sesión</option>
+                <option value="act08_pago">8 · Método de pago</option>
+                <option value="act09_pizza">9 · Ingredientes de pizza</option>
+                <option value="act10_navegacion">10 · Barra de navegación</option>
+            </select>
+            <button id="btnCargar" type="button">Cargar actividad</button> <!-- Botón que carga la actividad -->
+        </div>
+
+        <iframe id="visor" class="visor" title="Zona de contenido de la actividad" src="about:blank"></iframe> <!-- Zona de contenido -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript de la página -->
+</body>
+</html>

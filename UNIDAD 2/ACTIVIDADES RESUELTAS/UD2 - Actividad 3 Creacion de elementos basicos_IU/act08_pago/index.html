@@ -1,0 +1,24 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividad 8 - Pago</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="../comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta">                              <!-- Tarjeta centrada con el contenido -->
+        <h1>Actividad 8: método de pago</h1>            <!-- Título -->
+        <fieldset>                                      <!-- Agrupa los botones de opción -->
+            <legend>Método de pago</legend>             <!-- Título del grupo -->
+            <label class="opcion"><input type="radio" name="pago" value="Tarjeta de crédito"> Tarjeta de crédito</label> <!-- Opción 1 (mismo name = solo una a la vez) -->
+            <label class="opcion"><input type="radio" name="pago" value="PayPal"> PayPal</label>                         <!-- Opción 2 -->
+            <label class="opcion"><input type="radio" name="pago" value="Transferencia bancaria"> Transferencia bancaria</label> <!-- Opción 3 -->
+        </fieldset>
+        <button id="btn" type="button">Confirmar</button> <!-- Botón Confirmar -->
+        <p class="resultado" id="salida" aria-live="polite"></p> <!-- Método elegido -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividad 10 - Navegación</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="../comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta">                              <!-- Tarjeta centrada con el contenido -->
+        <nav aria-label="Principal">                    <!-- Barra de navegación -->
+            <ul class="barra">                          <!-- Lista en fila (CSS) -->
+                <li><a href="#inicio" aria-current="page">Inicio</a></li>  <!-- Opción activa al cargar -->
+                <li><a href="#productos">Productos</a></li>                <!-- Opción 2 -->
+                <li><a href="#contacto">Contacto</a></li>                  <!-- Opción 3 -->
+            </ul>
+        </nav>
+
+        <section id="inicio" class="contenido">         <!-- Contenido de Inicio -->
+            <h1>Inicio</h1>
+            <p>Bienvenido a la página de ejemplo.</p>
+        </section>
+        <section id="productos" class="contenido" hidden> <!-- Contenido de Productos (oculto al principio) -->
+            <h1>Productos</h1>
+            <p>Aquí irían los productos de la tienda.</p>
+        </section>
+        <section id="contacto" class="contenido" hidden>  <!-- Contenido de Contacto (oculto al principio) -->
+            <h1>Contacto</h1>
+            <p>Escríbenos a correo@ejemplo.com.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>

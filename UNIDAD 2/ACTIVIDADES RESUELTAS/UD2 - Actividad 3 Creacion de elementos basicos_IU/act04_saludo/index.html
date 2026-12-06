@@ -1,0 +1,22 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividad 4 - Saludo</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="../comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta">                              <!-- Tarjeta centrada con el contenido -->
+        <h1>Actividad 4: saludo</h1>                    <!-- Título -->
+        <label for="nombre">Nombre</label>              <!-- Etiqueta de Nombre -->
+        <input id="nombre" type="text" autocomplete="given-name"> <!-- Campo Nombre -->
+        <label for="apellidos">Apellidos</label>        <!-- Etiqueta de Apellidos -->
+        <input id="apellidos" type="text" autocomplete="family-name"> <!-- Campo Apellidos -->
+        <button id="btn" type="button">Enviar</button>  <!-- Botón Enviar -->
+        <p class="resultado" id="salida" aria-live="polite"></p> <!-- Aquí aparece el saludo -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>

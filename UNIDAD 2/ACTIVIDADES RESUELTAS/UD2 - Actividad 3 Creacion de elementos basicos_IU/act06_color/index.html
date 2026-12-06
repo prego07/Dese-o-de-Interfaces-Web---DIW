@@ -1,0 +1,26 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividad 6 - Color</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="../comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta">                              <!-- Tarjeta centrada con el contenido -->
+        <h1>Actividad 6: menú desplegable</h1>          <!-- Título -->
+        <label for="color">Elige un color</label>       <!-- Etiqueta del menú -->
+        <select id="color">                             <!-- Menú desplegable -->
+            <option value="">-- Selecciona --</option>  <!-- Opción vacía inicial -->
+            <option value="Rojo">Rojo</option>          <!-- Opción 1 -->
+            <option value="Verde">Verde</option>        <!-- Opción 2 -->
+            <option value="Azul">Azul</option>          <!-- Opción 3 -->
+        </select>
+        <button id="btn" type="button">Mostrar color</button> <!-- Botón -->
+        <p class="resultado" id="salida" aria-live="polite"></p> <!-- Aquí aparece el color elegido -->
+        <div class="muestra" id="muestra"></div>       <!-- Cuadro que cambia de color (mejora opcional) -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>

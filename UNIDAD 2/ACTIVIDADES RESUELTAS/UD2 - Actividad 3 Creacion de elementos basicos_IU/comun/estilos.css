@@ -1,0 +1,162 @@
+/* =====================================================================
+   BLOQUE 1: BASE Y VARIABLES (común a todas las actividades)
+   ===================================================================== */
+:root {
+    --fondo: #eef1f6;                    /* Fondo de página (gris azulado claro) */
+    --tarjeta: #ffffff;                  /* Fondo de la tarjeta */
+    --primario: #2563eb;                 /* Azul principal (botones, foco) */
+    --primario-osc: #1d4ed8;             /* Azul más oscuro (hover) */
+    --texto: #1f2937;                    /* Texto casi negro */
+    --borde: #cbd5e1;                    /* Gris de bordes */
+    --ok: #15803d;                       /* Verde de resultados */
+}
+
+* { box-sizing: border-box; }            /* El padding cuenta dentro del ancho */
+
+body {
+    margin: 0;                           /* Sin margen del navegador */
+    background-color: var(--fondo);      /* Fondo */
+    color: var(--texto);                 /* Color del texto */
+    font-family: Arial, sans-serif;      /* Tipo de letra */
+    line-height: 1.5;                    /* Altura de línea legible */
+}
+
+/* =====================================================================
+   BLOQUE 2: TARJETA CENTRADA
+   ===================================================================== */
+.tarjeta {
+    max-width: 480px;                    /* Ancho máximo */
+    margin: 40px auto;                   /* Centrada; 40px arriba y abajo */
+    padding: 28px;                       /* Aire interior */
+    background-color: var(--tarjeta);    /* Fondo blanco */
+    border: 1px solid var(--borde);      /* Borde fino */
+    border-radius: 12px;                 /* Esquinas redondeadas */
+}
+
+h1 { margin: 0 0 16px; font-size: 24px; }  /* Título de cada actividad */
+
+/* =====================================================================
+   BLOQUE 3: FORMULARIOS (etiquetas, campos, select)
+   ===================================================================== */
+label {
+    display: block;                      /* Cada etiqueta en su línea */
+    margin: 14px 0 4px;                  /* Separación arriba y abajo */
+    font-weight: bold;                   /* Negrita */
+}
+
+input[type="text"], input[type="password"], select {  /* Campos de texto, contraseña y menú */
+    width: 100%;                         /* Ocupan todo el ancho de la tarjeta */
+    min-height: 44px;                    /* Alto cómodo para pulsar */
+    padding: 8px 12px;                   /* Aire interior */
+    border: 1px solid var(--borde);      /* Borde fino */
+    border-radius: 8px;                  /* Esquinas redondeadas */
+    font-size: 16px;                     /* Tamaño legible (evita zoom en móvil) */
+}
+
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { /* Foco con teclado */
+    outline: 3px solid var(--primario);  /* Contorno azul visible */
+    outline-offset: 2px;                 /* Separado 2px */
+}
+
+fieldset { border: 1px solid var(--borde); border-radius: 8px; margin: 14px 0; } /* Grupo de opciones */
+legend { font-weight: bold; padding: 0 6px; }       /* Título del grupo */
+
+.opcion {                                /* Una fila: casilla/radio + texto */
+    display: flex;                       /* En fila */
+    align-items: center;                 /* Alineados en vertical */
+    gap: 10px;                           /* Hueco entre control y texto */
+    margin: 6px 0;                       /* Separación entre filas */
+    font-weight: normal;                 /* Texto normal (no negrita) */
+}
+.opcion input { width: 20px; height: 20px; }        /* Control más grande y fácil de pulsar */
+
+/* =====================================================================
+   BLOQUE 4: BOTONES
+   ===================================================================== */
+button {
+    min-height: 44px;                    /* Tamaño táctil mínimo */
+    padding: 10px 20px;                  /* Aire interior */
+    margin: 14px 8px 0 0;                /* Separación (arriba y a la derecha) */
+    border: none;                        /* Sin borde */
+    border-radius: 8px;                  /* Esquinas redondeadas */
+    background-color: var(--primario);   /* Azul */
+    color: #ffffff;                      /* Texto blanco */
+    font-size: 16px;                     /* Tamaño de letra */
+    font-weight: bold;                   /* Negrita */
+    cursor: pointer;                     /* Manita */
+    transition: background-color .2s ease; /* Cambio de color suave */
+}
+button:hover { background-color: var(--primario-osc); }  /* Ratón encima: azul más oscuro */
+button.secundario { background-color: #64748b; }         /* Botón gris (p. ej. "Cancelar") */
+button.secundario:hover { background-color: #475569; }   /* Gris más oscuro al pasar el ratón */
+
+/* =====================================================================
+   BLOQUE 5: ZONA DE RESULTADO
+   ===================================================================== */
+.resultado {
+    min-height: 28px;                    /* Altura mínima (no salta al aparecer el texto) */
+    margin-top: 16px;                    /* Separación */
+    font-weight: bold;                   /* Negrita */
+    color: var(--ok);                    /* Verde */
+}
+
+/* =====================================================================
+   BLOQUE 6: BARRA DE NAVEGACIÓN (actividad 10)
+   ===================================================================== */
+.barra {
+    display: flex;                       /* Opciones en fila */
+    gap: 8px;                            /* Hueco entre opciones */
+    margin: 0 0 20px;                    /* Separación inferior */
+    padding: 0;                          /* Sin sangría de lista */
+    list-style: none;                    /* Sin viñetas */
+    border-bottom: 2px solid var(--borde); /* Línea bajo la barra */
+}
+.barra a {
+    display: block;                      /* Toda la zona es pulsable */
+    padding: 10px 16px;                  /* Aire interior */
+    color: var(--texto);                 /* Texto oscuro */
+    text-decoration: none;               /* Sin subrayado */
+    font-weight: bold;                   /* Negrita */
+    border-bottom: 4px solid transparent;/* Hueco reservado para la marca de activo */
+}
+.barra a:hover { background-color: #e2e8f0; }            /* Ratón encima: fondo gris */
+.barra a[aria-current="page"] {          /* Opción seleccionada */
+    color: var(--primario);              /* Texto azul */
+    border-bottom-color: var(--primario);/* Raya azul debajo */
+}
+.contenido[hidden] { display: none; }    /* Las secciones ocultas no se ven */
+
+/* =====================================================================
+   BLOQUE 7: MUESTRA DE COLOR (actividad 6)
+   ===================================================================== */
+.muestra {
+    height: 80px;                        /* Alto del cuadro */
+    margin-top: 16px;                    /* Separación */
+    border-radius: 8px;                  /* Esquinas redondeadas */
+    border: 1px solid var(--borde);      /* Borde fino */
+    background-color: #ffffff;           /* Blanco hasta elegir color */
+    transition: background-color .3s ease; /* Cambio de color suave */
+}
+
+/* =====================================================================
+   BLOQUE 8: MENÚ DE ACTIVIDADES (página final)
+   ===================================================================== */
+.selector { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } /* Select y botón en fila (en móvil, apilados) */
+.selector select { flex: 1; min-width: 200px; }                                /* El select ocupa lo que sobra */
+.selector button { margin: 0; }                                                /* Sin margen extra */
+.visor {
+    width: 100%;                         /* Ancho completo */
+    height: 520px;                       /* Alto de la zona de contenido */
+    margin-top: 20px;                    /* Separación */
+    border: 1px solid var(--borde);      /* Borde fino */
+    border-radius: 12px;                 /* Esquinas redondeadas */
+    background-color: var(--tarjeta);    /* Fondo blanco */
+}
+.ancha { max-width: 900px; }             /* Tarjeta más ancha para la página final */
+
+.oculto-visual {                         /* Etiqueta solo para lectores de pantalla */
+    position: absolute;                  /* Fuera del flujo */
+    width: 1px; height: 1px;             /* Tamaño mínimo */
+    overflow: hidden;                    /* Sin contenido visible */
+    clip: rect(0 0 0 0);                 /* Recortada */
+}

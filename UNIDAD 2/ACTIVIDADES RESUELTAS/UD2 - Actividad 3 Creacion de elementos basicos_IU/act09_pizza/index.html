@@ -1,0 +1,24 @@
+<!DOCTYPE html>                                         <!-- Documento HTML5 -->
+<html lang="es">                                        <!-- Idioma español -->
+<head>
+    <meta charset="UTF-8">                              <!-- Codificación (tildes, ñ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móvil -->
+    <title>Actividad 9 - Pizza</title>                              <!-- Título de la pestaña -->
+    <link rel="stylesheet" href="../comun/estilos.css">                <!-- CSS común a todas las actividades -->
+</head>
+<body>
+    <main class="tarjeta">                              <!-- Tarjeta centrada con el contenido -->
+        <h1>Actividad 9: ingredientes</h1>              <!-- Título -->
+        <fieldset>                                      <!-- Agrupa las casillas -->
+            <legend>Ingredientes de la pizza</legend>   <!-- Título del grupo -->
+            <label class="opcion"><input type="checkbox" name="ing" value="Queso extra"> Queso extra</label> <!-- Casilla 1 -->
+            <label class="opcion"><input type="checkbox" name="ing" value="Pepperoni"> Pepperoni</label>     <!-- Casilla 2 -->
+            <label class="opcion"><input type="checkbox" name="ing" value="Aceitunas"> Aceitunas</label>     <!-- Casilla 3 -->
+        </fieldset>
+        <button id="btn" type="button">Ordenar</button> <!-- Botón Ordenar -->
+        <p class="resultado" id="salida" aria-live="polite"></p> <!-- Ingredientes elegidos -->
+    </main>
+
+    <script src="script.js"></script>                   <!-- JavaScript (al final, cuando el HTML ya existe) -->
+</body>
+</html>
