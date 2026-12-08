@@ -75,6 +75,7 @@ Bloques de código "tipo" para copiar y adaptar en el examen. Cada guía va en M
 |---|---|
 | Guía de análisis de una interfaz (paleta, tipografía, composición, estructura, identidad, estilo) | [MD](<UNIDAD 2/TEORIA/03 - guia_analisis_interfaz.md>) · [PDF](<UNIDAD 2/TEORIA/03 - guia_analisis_interfaz.pdf>) |
 | Tipografía y color: cómo sacarlos de una web (F12, herramientas) | [MD](<UNIDAD 2/TEORIA/04 - Tipografia y color_Como sacarlos.md>) · [PDF](<UNIDAD 2/TEORIA/04 - Tipografia y color_Como sacarlos.pdf>) |
+| **Plantilla de análisis de una web (25 min, para el examen)** | [MD](<UNIDAD 2/TEORIA/05 - Plantilla Analisis WEB.md>) · [PDF](<UNIDAD 2/TEORIA/05 - Plantilla Analisis WEB.pdf>) |
 | Apuntes del profesor: Elementos compositivos de los interfaces | [PDF](<UNIDAD 2/TEORIA/UD2 - Elementos compositivos de los interfaces de usuario.pdf>) |
 
 ### Actividades resueltas (UD2)
